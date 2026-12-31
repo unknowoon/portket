@@ -1,0 +1,16 @@
+**
+!gradlew
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!settings.gradle
+!build.gradle
+!src/main/java/**/*.java
+!src/main/generated-jooq/**/*.java
+!src/main/resources/application.yml
+!src/main/resources/application-dev.yml
+!src/main/resources/application-oauth-dev.yml
+!src/main/resources/application-prod.yml
+!src/main/resources/application-oauth-prod.yml
+!src/main/resources/logback-spring.xml
+!src/main/resources/db/migration/V1__baseline_schema.sql
+!src/main/resources/db/migration/V2__rebalance_component_diagnosis.sql

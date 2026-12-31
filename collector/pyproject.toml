@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "collector"
+version = "0.1.0"
+description = "종목 카탈로그 수집기 (Spring Batch 외부 프로세스)"
+requires-python = ">=3.11"
+dependencies = [
+    "finance-datareader>=0.9.110",
+    "python-dateutil>=2.9",
+    # zoneinfo 의 시스템 tzdata 가 없는 슬림 이미지에서도 ZoneInfo("Asia/Seoul") 동작 보장.
+    # python:3.11-slim 이 /usr/share/zoneinfo 를 포함하지 않을 수 있어 안전망.
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

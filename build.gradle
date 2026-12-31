@@ -1,0 +1,203 @@
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.yaml:snakeyaml:2.2'
+    }
+}
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.1'
+    id 'io.spring.dependency-management' version '1.1.5'
+    id 'nu.studer.jooq' version '8.2'
+}
+
+group = 'com.portket'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+
+    // Spring Batch — 배치 실행 이력/재시작 지점/처리 건수를 DB 에 남기는 추적 기반.
+    implementation 'org.springframework.boot:spring-boot-starter-batch'
+    testImplementation 'org.springframework.batch:spring-batch-test'
+
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'com.h2database:h2'
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    runtimeOnly 'org.postgresql:postgresql'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // JWT
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.2'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.2'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.2'
+
+    // Swagger dependencies
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.0.2'
+
+    // Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Jooq
+    implementation 'org.jooq:jooq:3.18.5'
+    implementation 'org.springframework.boot:spring-boot-starter-jooq'
+    jooqGenerator 'org.postgresql:postgresql'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Json Serializing
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // .env file support
+    implementation 'me.paulschwarz:spring-dotenv:4.0.0'
+
+    // Flyway (DB migration)
+    implementation 'org.flywaydb:flyway-core'
+    runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+
+    // Cache (Caffeine)
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+    implementation 'com.github.ben-manes.caffeine:caffeine'
+
+    // Metrics — /actuator/prometheus 노출용
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+
+    // 구조화 로깅 — prod 프로필에서 JSON 로그 출력
+    implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
+
+    // Resilience4j — 외부 API 호출에 CircuitBreaker + Retry 적용
+    implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.2.0'
+    implementation 'io.github.resilience4j:resilience4j-micrometer:2.2.0'
+
+    // Distributed tracing — traceId/spanId 자동 생성 + MDC 주입
+    implementation 'io.micrometer:micrometer-tracing-bridge-brave'
+
+}
+
+//// application.properties 파일의 경로를 지정합니다.
+//def appPropertiesFile = file('src/main/resources/application.yml')
+//
+//// Properties 객체를 생성하고 파일을 로드합니다.
+//def appProperties = new Properties()
+//appPropertiesFile.withInputStream { stream ->
+//    appProperties.load(stream)
+//}
+
+import org.yaml.snakeyaml.Yaml
+
+// application.yml + 활성 프로파일(dev) 파일을 병합하여 파싱
+def yaml = new Yaml()
+def appConfig = yaml.load(file('src/main/resources/application.yml').text)
+def devYamlFile = file('src/main/resources/application-dev.yml')
+if (devYamlFile.exists()) {
+    def devConfig = yaml.load(devYamlFile.text)
+    // deep merge: devConfig를 appConfig에 병합
+    def deepMerge
+    deepMerge = { Map base, Map override ->
+        override.each { k, v ->
+            if (base[k] instanceof Map && v instanceof Map) {
+                deepMerge(base[k], v)
+            } else {
+                base[k] = v
+            }
+        }
+    }
+    deepMerge(appConfig, devConfig)
+}
+
+
+// jOOQ generated sources are pre-committed in src/main/generated-jooq.
+// To regenerate, run: ./gradlew generateJooq -PjooqGenerate=true
+// This requires DB access (see application-dev.yml for connection details).
+sourceSets {
+    main {
+        java {
+            srcDir 'src/main/generated-jooq'
+        }
+    }
+}
+
+if (project.hasProperty('jooqGenerate')) {
+    jooq {
+        version = '3.18.5'
+        configurations {
+            main {
+                generateSchemaSourceOnCompilation = false
+                generationTool {
+                    jdbc {
+                        driver = appConfig.spring.datasource['driver-class-name']
+                        // 스키마 생성도 전용 검증 DB에서 재현할 수 있게 한다.
+                        url = System.getenv('JOOQ_JDBC_URL') ?: appConfig.spring.datasource.url
+                        // yaml.load 는 Spring placeholder(${VAR:default}) 를 해석하지 않아서 placeholder 문자열을
+                        // 그대로 들고 온다. generateJooq 시점에 그대로 PostgreSQL 에 보내면 인증이 실패하므로
+                        // 여기서 직접 풀어준다: 환경변수 → :뒤의 default → yaml 값 순으로 시도.
+                        def resolveCred = { val, String envName ->
+                            String fromEnv = System.getenv(envName)
+                            if (fromEnv) return fromEnv
+                            if (val instanceof String && val.startsWith('${') && val.endsWith('}')) {
+                                String inner = val.substring(2, val.length() - 1)
+                                int colon = inner.indexOf(':')
+                                return colon < 0 ? null : inner.substring(colon + 1)
+                            }
+                            return val
+                        }
+                        user = resolveCred(appConfig.spring.datasource.username, 'DB_USERNAME')
+                        password = resolveCred(appConfig.spring.datasource.password, 'DB_PASSWORD')
+                    }
+                    generator {
+                        name = 'org.jooq.codegen.DefaultGenerator'
+                        database {
+                            name = 'org.jooq.meta.postgres.PostgresDatabase'
+                            inputSchema = 'public'
+                        }
+                        target {
+                            packageName = 'com.portket.jooq.generated'
+                            directory = 'src/main/generated-jooq'
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.named('processResources') {
+    include 'application.yml'
+    include 'application-dev.yml'
+    include 'application-oauth-dev.yml'
+    include 'application-prod.yml'
+    include 'application-oauth-prod.yml'
+    include 'logback-spring.xml'
+    include 'db/migration/V1__baseline_schema.sql'
+    include 'db/migration/V2__rebalance_component_diagnosis.sql'
+}

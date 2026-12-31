@@ -1,0 +1,21 @@
+server:
+  address: 127.0.0.1
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/portket}
+    username: ${DB_USERNAME:portket}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+jwt:
+  secret: ${JWT_SECRET}
+app:
+  cookie:
+    secure: false
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:3000}
+price:
+  scheduler:
+    enabled: false

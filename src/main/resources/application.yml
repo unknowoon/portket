@@ -1,0 +1,183 @@
+spring:
+  application:
+    name: portket
+  profiles:
+    active: dev
+    group:
+      dev: dev,oauth-dev
+      prod: prod,oauth-prod
+  datasource:
+    hikari:
+      connection-timeout: 5000
+      validation-timeout: 3000
+      max-lifetime: 1800000
+  jpa:
+    show-sql: false
+    properties:
+      jakarta.persistence.query.timeout: 30000
+  batch:
+    jdbc:
+      initialize-schema: never
+    job:
+      enabled: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+server:
+  port: 8080
+jwt:
+  expiration-time: 86400000
+  refresh-expiration-time: 1209600000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  info:
+    env:
+      enabled: false
+    git:
+      enabled: false
+    build:
+      enabled: false
+  health:
+    circuitbreakers:
+      enabled: true
+price:
+  scheduler:
+    enabled: false
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        ignoreExceptions:
+          - java.lang.IllegalArgumentException
+        registerHealthIndicator: true
+        allowHealthIndicatorToFail: false
+    instances:
+      exchangeRate:
+        baseConfig: default
+      yahooFinance:
+        baseConfig: default
+      yahooFinanceBackfill:
+        baseConfig: default
+      upbit:
+        baseConfig: default
+  retry:
+    configs:
+      default:
+        maxAttempts: 3
+        waitDuration: 500ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        ignoreExceptions:
+          - java.lang.IllegalArgumentException
+    instances:
+      exchangeRate:
+        baseConfig: default
+      yahooFinance:
+        baseConfig: default
+      yahooFinanceBackfill:
+        baseConfig: default
+      upbit:
+        baseConfig: default
+batch:
+  work-dir: ${BATCH_WORK_DIR:/tmp/portket-batch}
+  instrument-catalog:
+    scheduler:
+      enabled: false
+      cron: "0 0 3 * * *"
+    collector-command: ${COLLECTOR_COMMAND:python3 -m collector}
+    collector-timeout-seconds: 300
+    markets:
+      - KRX
+      - NASDAQ
+      - NYSE
+      - AMEX
+    load-chunk-size: 500
+    load-skip-limit: 50
+    excluded-markets:
+      - KONEX
+      - KOSDAQ GLOBAL
+  exchange-rate:
+    scheduler:
+      enabled: false
+      cron: "0 0 8 * * *"
+  closing-price:
+    page-size: 200
+    kr:
+      scheduler:
+        enabled: false
+        cron: "0 0 16 * * MON-FRI"
+      markets:
+        - KOSPI
+        - KOSDAQ
+        - KOSDAQ GLOBAL
+    us:
+      scheduler:
+        enabled: false
+        cron: "0 0 17 * * MON-FRI"
+      markets:
+        - NASDAQ
+        - NYSE
+        - AMEX
+app:
+  scheduling:
+    enabled: false
+  frontend:
+    url: ${APP_FRONTEND_URL:http://localhost:3000}
+public-quotes:
+  enabled: ${PUBLIC_QUOTES_ENABLED:false}
+  ttl-seconds: ${PUBLIC_QUOTES_TTL_SECONDS:300}
+  symbols:
+    - symbol: "^KS11"
+      label: KOSPI
+    - symbol: "^KQ11"
+      label: 코스닥
+    - symbol: "^GSPC"
+      label: S&P 500
+    - symbol: "^IXIC"
+      label: 나스닥
+    - symbol: "KRW=X"
+      label: USD/KRW
+goal:
+  recommendation:
+    default-horizon-months: 60
+    allocation:
+      1:
+        STOCK:     0.20
+        BOND:      0.50
+        COMMODITY: 0.10
+        CASH:      0.20
+      2:
+        STOCK:     0.40
+        BOND:      0.40
+        COMMODITY: 0.10
+        CASH:      0.10
+      3:
+        STOCK:     0.55
+        BOND:      0.25
+        COMMODITY: 0.12
+        CASH:      0.08
+      4:
+        STOCK:     0.75
+        BOND:      0.15
+        COMMODITY: 0.05
+        CASH:      0.05
+      5:
+        STOCK:     0.90
+        COMMODITY: 0.05
+        CASH:      0.05

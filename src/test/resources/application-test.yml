@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    driver-class-name: org.postgresql.Driver
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: test-only
+            client-secret: test-only
+jwt:
+  secret: "${random.uuid}-${random.uuid}-${random.uuid}"
+  expiration-time: 3600000
+  refresh-expiration-time: 86400000
+app:
+  cookie:
+    secure: false
+  frontend:
+    url: http://localhost:3000
+batch:
+  work-dir: ${java.io.tmpdir}/portket-batch-test
+price:
+  scheduler:
+    enabled: false

@@ -1,0 +1,4787 @@
+{
+  "components": {
+    "schemas": {
+      "AllocationItem": {
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "weight": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "AssetClassItem": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "breached": {
+            "type": "boolean"
+          },
+          "currentValue": {
+            "type": "number"
+          },
+          "currentWeight": {
+            "type": "number"
+          },
+          "deltaAbsWeight": {
+            "type": "number"
+          },
+          "deltaRelWeight": {
+            "type": "number"
+          },
+          "deltaValue": {
+            "type": "number"
+          },
+          "targetValue": {
+            "type": "number"
+          },
+          "targetWeight": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "BalanceListInquiryInput": {
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "BalanceListInquiryOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/BalanceListInquirySubOutput"
+            },
+            "type": "array"
+          },
+          "profitRatio": {
+            "type": "number"
+          },
+          "totalAmountKrw": {
+            "type": "number"
+          },
+          "totalAmountUsd": {
+            "type": "number"
+          },
+          "usdEvaluatedProfit": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "BalanceListInquirySubOutput": {
+        "properties": {
+          "averagePrice": {
+            "type": "number"
+          },
+          "country": {
+            "type": "string"
+          },
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "AUD",
+              "NZD",
+              "CAD",
+              "CHF",
+              "HKD",
+              "SGD",
+              "NOK",
+              "TRY",
+              "ZAR",
+              "CNY",
+              "JPY",
+              "KRW"
+            ],
+            "type": "string"
+          },
+          "currentPrice": {
+            "type": "number"
+          },
+          "evaluatedAmountKrw": {
+            "type": "number"
+          },
+          "evaluatedAmountUsd": {
+            "type": "number"
+          },
+          "market": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profitAmount": {
+            "type": "number"
+          },
+          "profitRatio": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "totalAmount": {
+            "type": "number"
+          },
+          "weight": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "BalanceSaveInput": {
+        "properties": {
+          "averagePrice": {
+            "exclusiveMinimum": false,
+            "minimum": 0,
+            "type": "number"
+          },
+          "quantity": {
+            "exclusiveMinimum": false,
+            "minimum": 0.01,
+            "type": "number"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": [
+              "BUY",
+              "SELL",
+              "DIVIDEND",
+              "DEPOSIT",
+              "WITHDRAWAL",
+              "FEE",
+              "TAX"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "averagePrice",
+          "quantity",
+          "ticker",
+          "transactionType"
+        ],
+        "type": "object"
+      },
+      "Choice": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "score": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Component": {
+        "properties": {
+          "componentType": {
+            "enum": [
+              "TAG",
+              "INSTRUMENT"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "ComponentItem": {
+        "properties": {
+          "breached": {
+            "type": "boolean"
+          },
+          "currentValue": {
+            "type": "number"
+          },
+          "currentWeight": {
+            "type": "number"
+          },
+          "deltaAbsWeight": {
+            "type": "number"
+          },
+          "deltaRelWeight": {
+            "type": "number"
+          },
+          "deltaValue": {
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "TAG",
+              "INSTRUMENT"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "overlapping": {
+            "type": "boolean"
+          },
+          "priced": {
+            "type": "boolean"
+          },
+          "targetValue": {
+            "type": "number"
+          },
+          "targetWeight": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "DataResponseBalanceListInquiryOutput": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/BalanceListInquiryOutput"
+          },
+          "inqYn": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "DataResponseHoldingListInqOutput": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/HoldingListInqOutput"
+          },
+          "inqYn": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "DataResponseInvestorProfileOutput": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/InvestorProfileOutput"
+          },
+          "inqYn": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "DataResponsePortfolioOutput": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PortfolioOutput"
+          },
+          "inqYn": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "DataResponseReportOutput": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReportOutput"
+          },
+          "inqYn": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "DataResponseRiskQuestionSetOutput": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RiskQuestionSetOutput"
+          },
+          "inqYn": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "DividendItem": {
+        "properties": {
+          "amountPerShare": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "memo": {
+            "type": "string"
+          },
+          "payDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "shares": {
+            "type": "number"
+          },
+          "source": {
+            "enum": [
+              "USER",
+              "FEED"
+            ],
+            "type": "string"
+          },
+          "totalAmount": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "Endpoints": {
+        "properties": {
+          "batchPrices": {
+            "type": "string"
+          },
+          "singlePrice": {
+            "type": "string"
+          },
+          "updateAll": {
+            "type": "string"
+          },
+          "updateSpecific": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "FinancialGoalInput": {
+        "properties": {
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "AUD",
+              "NZD",
+              "CAD",
+              "CHF",
+              "HKD",
+              "SGD",
+              "NOK",
+              "TRY",
+              "ZAR",
+              "CNY",
+              "JPY",
+              "KRW"
+            ],
+            "type": "string"
+          },
+          "deadline": {
+            "format": "date",
+            "type": "string"
+          },
+          "monthlyPlan": {
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "targetAmount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "currency",
+          "deadline",
+          "name",
+          "targetAmount"
+        ],
+        "type": "object"
+      },
+      "FinancialGoalOutput": {
+        "properties": {
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "AUD",
+              "NZD",
+              "CAD",
+              "CHF",
+              "HKD",
+              "SGD",
+              "NOK",
+              "TRY",
+              "ZAR",
+              "CNY",
+              "JPY",
+              "KRW"
+            ],
+            "type": "string"
+          },
+          "deadline": {
+            "format": "date",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "monthlyPlan": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "targetAmount": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "GenerateReportInput": {
+        "properties": {
+          "portfolioName": {
+            "type": "string"
+          },
+          "reportType": {
+            "enum": [
+              "PORTFOLIO_SUMMARY",
+              "MONTHLY",
+              "CUSTOM",
+              "PERFORMANCE",
+              "ALLOCATION",
+              "REBALANCING_HISTORY"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "portfolioName",
+          "reportType"
+        ],
+        "type": "object"
+      },
+      "GoalInput": {
+        "properties": {
+          "horizonMonths": {
+            "format": "int32",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "targetAllocation": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "targetAllocation"
+        ],
+        "type": "object"
+      },
+      "GoalOutput": {
+        "properties": {
+          "horizonMonths": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "portfolioId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "targetAllocation": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "userId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "GoalRebalancingOutput": {
+        "properties": {
+          "appliedTauAbs": {
+            "type": "number"
+          },
+          "appliedTauRel": {
+            "type": "number"
+          },
+          "asOf": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "breaches": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "horizonMonths": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": "array"
+          },
+          "missingData": {
+            "items": {
+              "$ref": "#/components/schemas/ValuationIssue"
+            },
+            "type": "array"
+          },
+          "overallAction": {
+            "type": "string"
+          },
+          "totalValue": {
+            "type": "number"
+          },
+          "valuationComplete": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "GoalRecommendationOutput": {
+        "properties": {
+          "horizonMonths": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "riskLevel": {
+            "enum": [
+              "CONSERVATIVE",
+              "MODERATE",
+              "AGGRESSIVE"
+            ],
+            "type": "string"
+          },
+          "riskScore": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "targetAllocation": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "GoalSummary": {
+        "properties": {
+          "horizonMonths": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "targetAllocation": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "GoogleLoginInfo": {
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "loginUrl": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "HoldingAllocationOutput": {
+        "properties": {
+          "axis": {
+            "enum": [
+              "ASSET_CLASS",
+              "SECTOR",
+              "REGION"
+            ],
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationItem"
+            },
+            "type": "array"
+          },
+          "missingData": {
+            "items": {
+              "$ref": "#/components/schemas/ValuationIssue"
+            },
+            "type": "array"
+          },
+          "totalValue": {
+            "type": "number"
+          },
+          "valuationComplete": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "HoldingListInqOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/HoldingListInquirySubOutput"
+            },
+            "type": "array"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "priceUpdatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "profitRatio": {
+            "type": "number"
+          },
+          "totalAmountKrw": {
+            "type": "number"
+          },
+          "totalAmountUsd": {
+            "type": "number"
+          },
+          "usdEvaluatedProfit": {
+            "type": "number"
+          },
+          "valuationComplete": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "HoldingListInquirySubOutput": {
+        "properties": {
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "averagePrice": {
+            "type": "number"
+          },
+          "country": {
+            "type": "string"
+          },
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "AUD",
+              "NZD",
+              "CAD",
+              "CHF",
+              "HKD",
+              "SGD",
+              "NOK",
+              "TRY",
+              "ZAR",
+              "CNY",
+              "JPY",
+              "KRW"
+            ],
+            "type": "string"
+          },
+          "currentPrice": {
+            "type": "number"
+          },
+          "dailyChangePct": {
+            "type": "number"
+          },
+          "evaluatedAmountKrw": {
+            "type": "number"
+          },
+          "evaluatedAmountUsd": {
+            "type": "number"
+          },
+          "market": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "priceAvailable": {
+            "type": "boolean"
+          },
+          "priceUpdatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "profitAmount": {
+            "type": "number"
+          },
+          "profitRatio": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "totalAmount": {
+            "type": "number"
+          },
+          "valuationComplete": {
+            "type": "boolean"
+          },
+          "valuationReason": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "ytdReturnPct": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "HoldingSummary": {
+        "properties": {
+          "annualizedReturnPct": {
+            "type": "number"
+          },
+          "averagePrice": {
+            "type": "number"
+          },
+          "currentValue": {
+            "type": "number"
+          },
+          "daysHeld": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "firstBuyDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "totalCost": {
+            "type": "number"
+          },
+          "totalDividendAmount": {
+            "type": "number"
+          },
+          "totalQuantity": {
+            "type": "number"
+          },
+          "unrealizedGain": {
+            "type": "number"
+          },
+          "unrealizedGainPct": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "InstrumentClassificationInput": {
+        "properties": {
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "region": {
+            "enum": [
+              "KR",
+              "US",
+              "JP",
+              "CN",
+              "EU",
+              "EM",
+              "GLOBAL",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "sector": {
+            "enum": [
+              "TECHNOLOGY",
+              "FINANCE",
+              "HEALTHCARE",
+              "CONSUMER_DISCRETIONARY",
+              "CONSUMER_STAPLES",
+              "ENERGY",
+              "MATERIALS",
+              "INDUSTRIALS",
+              "UTILITIES",
+              "REAL_ESTATE",
+              "COMMUNICATION",
+              "OTHER"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "assetClass"
+        ],
+        "type": "object"
+      },
+      "InstrumentDetailOutput": {
+        "properties": {
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currentPrice": {
+            "type": "number"
+          },
+          "dividends": {
+            "items": {
+              "$ref": "#/components/schemas/DividendItem"
+            },
+            "type": "array"
+          },
+          "market": {
+            "type": "string"
+          },
+          "myHolding": {
+            "$ref": "#/components/schemas/HoldingSummary"
+          },
+          "name": {
+            "type": "string"
+          },
+          "periodReturns": {
+            "$ref": "#/components/schemas/PeriodReturns"
+          },
+          "region": {
+            "enum": [
+              "KR",
+              "US",
+              "JP",
+              "CN",
+              "EU",
+              "EM",
+              "GLOBAL",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "sector": {
+            "enum": [
+              "TECHNOLOGY",
+              "FINANCE",
+              "HEALTHCARE",
+              "CONSUMER_DISCRETIONARY",
+              "CONSUMER_STAPLES",
+              "ENERGY",
+              "MATERIALS",
+              "INDUSTRIALS",
+              "UTILITIES",
+              "REAL_ESTATE",
+              "COMMUNICATION",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "InstrumentListInqInput": {
+        "properties": {
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "market": {
+            "type": "string"
+          },
+          "page": {
+            "format": "int32",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "region": {
+            "enum": [
+              "KR",
+              "US",
+              "JP",
+              "CN",
+              "EU",
+              "EM",
+              "GLOBAL",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "sector": {
+            "enum": [
+              "TECHNOLOGY",
+              "FINANCE",
+              "HEALTHCARE",
+              "CONSUMER_DISCRETIONARY",
+              "CONSUMER_STAPLES",
+              "ENERGY",
+              "MATERIALS",
+              "INDUSTRIALS",
+              "UTILITIES",
+              "REAL_ESTATE",
+              "COMMUNICATION",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "size": {
+            "format": "int32",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "InstrumentListInqOutput": {
+        "properties": {
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currentPrice": {
+            "type": "number"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "market": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "enum": [
+              "KR",
+              "US",
+              "JP",
+              "CN",
+              "EU",
+              "EM",
+              "GLOBAL",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "sector": {
+            "enum": [
+              "TECHNOLOGY",
+              "FINANCE",
+              "HEALTHCARE",
+              "CONSUMER_DISCRETIONARY",
+              "CONSUMER_STAPLES",
+              "ENERGY",
+              "MATERIALS",
+              "INDUSTRIALS",
+              "UTILITIES",
+              "REAL_ESTATE",
+              "COMMUNICATION",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "InstrumentOutput": {
+        "properties": {
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currentPrice": {
+            "type": "number"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "market": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "enum": [
+              "KR",
+              "US",
+              "JP",
+              "CN",
+              "EU",
+              "EM",
+              "GLOBAL",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "sector": {
+            "enum": [
+              "TECHNOLOGY",
+              "FINANCE",
+              "HEALTHCARE",
+              "CONSUMER_DISCRETIONARY",
+              "CONSUMER_STAPLES",
+              "ENERGY",
+              "MATERIALS",
+              "INDUSTRIALS",
+              "UTILITIES",
+              "REAL_ESTATE",
+              "COMMUNICATION",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "InvestorProfileOutput": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "assessedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "riskLevel": {
+            "enum": [
+              "CONSERVATIVE",
+              "MODERATE",
+              "AGGRESSIVE"
+            ],
+            "type": "string"
+          },
+          "totalScore": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "userId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Item": {
+        "properties": {
+          "action": {
+            "enum": [
+              "INCREASE",
+              "DECREASE",
+              "HOLD"
+            ],
+            "type": "string"
+          },
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "breached": {
+            "type": "boolean"
+          },
+          "currentValue": {
+            "type": "number"
+          },
+          "currentWeight": {
+            "type": "number"
+          },
+          "deltaRelWeight": {
+            "type": "number"
+          },
+          "deltaValue": {
+            "type": "number"
+          },
+          "deltaWeight": {
+            "type": "number"
+          },
+          "targetValue": {
+            "type": "number"
+          },
+          "targetWeight": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "ListResponseInstrumentOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/InstrumentOutput"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ListResponsePortfolioMemberOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioMemberOutput"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ListResponsePortfolioOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioOutput"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ListResponseReportOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ReportOutput"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ListResponseTagOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/TagOutput"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ListResponseTransactionListInquiryOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/TransactionListInquiryOutput"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "LogoutResponse": {
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "NavPoint": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "NavSeriesOutput": {
+        "properties": {
+          "benchmark": {
+            "enum": [
+              "KOSPI",
+              "SP500",
+              "NONE"
+            ],
+            "type": "string"
+          },
+          "benchmarkPoints": {
+            "items": {
+              "$ref": "#/components/schemas/NavPoint"
+            },
+            "type": "array"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "interval": {
+            "enum": [
+              "DAILY",
+              "WEEKLY",
+              "MONTHLY"
+            ],
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/NavPoint"
+            },
+            "type": "array"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/NavSummary"
+          }
+        },
+        "type": "object"
+      },
+      "NavSummary": {
+        "properties": {
+          "alphaVsBenchmarkPct": {
+            "type": "number"
+          },
+          "annualizedReturnPct": {
+            "type": "number"
+          },
+          "maxDrawdownPct": {
+            "type": "number"
+          },
+          "sharpeRatio": {
+            "type": "number"
+          },
+          "totalReturnPct": {
+            "type": "number"
+          },
+          "volatilityPct": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "NotificationOutput": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "string"
+          },
+          "readAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "REBALANCING_SIGNAL",
+              "DIVIDEND_RECEIVED",
+              "GOAL_REACHED",
+              "SYSTEM"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "OnboardingCompleteResponse": {
+        "properties": {
+          "onboardedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PaginatedResponseInstrumentListInqOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/InstrumentListInqOutput"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPage": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PaginatedResponseTransactionListInquiryOutput": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/TransactionListInquiryOutput"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPage": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PeriodReturns": {
+        "properties": {
+          "oneMonthPct": {
+            "type": "number"
+          },
+          "oneYearPct": {
+            "type": "number"
+          },
+          "threeMonthPct": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "Point": {
+        "properties": {
+          "close": {
+            "type": "number"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PortfolioComponentRequest": {
+        "properties": {
+          "componentType": {
+            "enum": [
+              "TAG",
+              "INSTRUMENT"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "weight": {
+            "exclusiveMinimum": true,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "componentType",
+          "name",
+          "weight"
+        ],
+        "type": "object"
+      },
+      "PortfolioInput": {
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioComponentRequest"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "components",
+          "name"
+        ],
+        "type": "object"
+      },
+      "PortfolioMemberOutput": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "TAG",
+              "INSTRUMENT"
+            ],
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "PortfolioMetaInput": {
+        "properties": {
+          "color": {
+            "maxLength": 32,
+            "minLength": 0,
+            "type": "string"
+          },
+          "emoji": {
+            "maxLength": 8,
+            "minLength": 0,
+            "type": "string"
+          },
+          "riskProfile": {
+            "enum": [
+              "CONSERVATIVE",
+              "MODERATELY_CONSERVATIVE",
+              "GROWTH",
+              "AGGRESSIVE"
+            ],
+            "type": "string"
+          },
+          "riskScore": {
+            "format": "int32",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PortfolioOutput": {
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "type": "array"
+          },
+          "emoji": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "riskProfile": {
+            "enum": [
+              "CONSERVATIVE",
+              "MODERATELY_CONSERVATIVE",
+              "GROWTH",
+              "AGGRESSIVE"
+            ],
+            "type": "string"
+          },
+          "riskScore": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PortfolioSummaryOutput": {
+        "properties": {
+          "assetClassAllocation": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationItem"
+            },
+            "type": "array"
+          },
+          "goal": {
+            "$ref": "#/components/schemas/GoalSummary"
+          },
+          "instrumentCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "missingData": {
+            "items": {
+              "$ref": "#/components/schemas/ValuationIssue"
+            },
+            "type": "array"
+          },
+          "portfolioCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalCost": {
+            "type": "number"
+          },
+          "totalGain": {
+            "type": "number"
+          },
+          "totalGainPct": {
+            "type": "number"
+          },
+          "totalValue": {
+            "type": "number"
+          },
+          "valuationComplete": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "PriceBackfillResult": {
+        "properties": {
+          "alreadyRunning": {
+            "type": "boolean"
+          },
+          "backfillTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "coverage": {
+            "items": {
+              "$ref": "#/components/schemas/SymbolCoverage"
+            },
+            "type": "array"
+          },
+          "failedInstruments": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "fullScan": {
+            "type": "boolean"
+          },
+          "range": {
+            "type": "string"
+          },
+          "skippedComplete": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "skippedNonUs": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "succeededInstruments": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "totalDaysInserted": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalInstruments": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PriceBatchOutput": {
+        "properties": {
+          "prices": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "timestamp": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalFound": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalRequested": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PriceHistoryOutput": {
+        "properties": {
+          "endClose": {
+            "type": "number"
+          },
+          "from": {
+            "format": "date",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "type": "array"
+          },
+          "returnPct": {
+            "type": "number"
+          },
+          "startClose": {
+            "type": "number"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "to": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PriceOutput": {
+        "properties": {
+          "price": {
+            "type": "number"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PriceStatusOutput": {
+        "properties": {
+          "endpoints": {
+            "$ref": "#/components/schemas/Endpoints"
+          },
+          "latestPriceDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PriceUpdateResult": {
+        "properties": {
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "failedCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "failedSymbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "successCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "successRate": {
+            "format": "double",
+            "type": "number"
+          },
+          "totalCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "updateTime": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PublicQuoteListOutput": {
+        "properties": {
+          "asOf": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/PublicQuoteOutput"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "PublicQuoteOutput": {
+        "properties": {
+          "changePct": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "QuestionItem": {
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array"
+          },
+          "code": {
+            "enum": [
+              "AGE",
+              "EXPERIENCE",
+              "HORIZON",
+              "LOSS_TOLERANCE",
+              "ASSET_RATIO"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RebalancePolicyInput": {
+        "properties": {
+          "driftThreshold": {
+            "exclusiveMinimum": false,
+            "minimum": 0.01,
+            "type": "number"
+          },
+          "targetBand": {
+            "exclusiveMinimum": false,
+            "minimum": 0.01,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "RebalancePolicyOutput": {
+        "properties": {
+          "default": {
+            "type": "boolean"
+          },
+          "driftThreshold": {
+            "type": "number"
+          },
+          "portfolioId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "targetBand": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "RebalanceProposalOutput": {
+        "properties": {
+          "amountCurrency": {
+            "type": "string"
+          },
+          "appliedTauAbs": {
+            "type": "number"
+          },
+          "appliedTauRel": {
+            "type": "number"
+          },
+          "asOf": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "assetClassItems": {
+            "items": {
+              "$ref": "#/components/schemas/AssetClassItem"
+            },
+            "type": "array"
+          },
+          "breaches": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "componentItems": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentItem"
+            },
+            "type": "array"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RebalancingItem"
+            },
+            "type": "array"
+          },
+          "overallAction": {
+            "type": "string"
+          },
+          "portfolioId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "targetsRenormalized": {
+            "type": "boolean"
+          },
+          "totalCost": {
+            "type": "number"
+          },
+          "totalInvestmentAmount": {
+            "type": "number"
+          },
+          "tradePlanAvailable": {
+            "type": "boolean"
+          },
+          "tradePlanUnavailableReason": {
+            "type": "string"
+          },
+          "unpricedInstruments": {
+            "items": {
+              "$ref": "#/components/schemas/UnpricedInstrument"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "RebalancingItem": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "alpha": {
+            "type": "number"
+          },
+          "assetClass": {
+            "enum": [
+              "STOCK",
+              "BOND",
+              "ETF",
+              "REIT",
+              "CASH",
+              "COMMODITY",
+              "CRYPTO"
+            ],
+            "type": "string"
+          },
+          "assetClassBreached": {
+            "type": "boolean"
+          },
+          "breached": {
+            "type": "boolean"
+          },
+          "currentPrice": {
+            "type": "number"
+          },
+          "currentQuantity": {
+            "type": "number"
+          },
+          "currentValue": {
+            "type": "number"
+          },
+          "currentWeight": {
+            "type": "number"
+          },
+          "deltaAbsWeight": {
+            "type": "number"
+          },
+          "deltaRelWeight": {
+            "type": "number"
+          },
+          "effectiveTargetWeight": {
+            "type": "number"
+          },
+          "instrumentId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "instrumentName": {
+            "type": "string"
+          },
+          "priced": {
+            "type": "boolean"
+          },
+          "requiredQuantity": {
+            "type": "number"
+          },
+          "requiredValue": {
+            "type": "number"
+          },
+          "targetValue": {
+            "type": "number"
+          },
+          "targetWeight": {
+            "type": "number"
+          },
+          "ticker": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ReportInput": {
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "reportType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "portfolioName",
+          "reportType"
+        ],
+        "type": "object"
+      },
+      "ReportOutput": {
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "reportType": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RiskAssessmentInput": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "answers"
+        ],
+        "type": "object"
+      },
+      "RiskQuestionSetOutput": {
+        "properties": {
+          "maxScore": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "minScore": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionItem"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "SymbolCoverage": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "existingDays": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "fetchFailed": {
+            "type": "boolean"
+          },
+          "firstDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "insertedDays": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "instrumentId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "lastDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "market": {
+            "type": "string"
+          },
+          "nullSkipped": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "rawPoints": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "todaySkipped": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "TagInput": {
+        "properties": {
+          "instruments": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "TagMetaInput": {
+        "properties": {
+          "color": {
+            "maxLength": 32,
+            "minLength": 0,
+            "type": "string"
+          },
+          "note": {
+            "maxLength": 255,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TagOutput": {
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TokenRefreshResponse": {
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "TransactionInput": {
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": false,
+            "minimum": 0,
+            "type": "number"
+          },
+          "instrumentId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memo": {
+            "maxLength": 500,
+            "minLength": 0,
+            "type": "string"
+          },
+          "portfolioId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "price": {
+            "exclusiveMinimum": false,
+            "minimum": 0,
+            "type": "number"
+          },
+          "quantity": {
+            "exclusiveMinimum": false,
+            "minimum": 0.01,
+            "type": "number"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "transactionDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "transactionType": {
+            "enum": [
+              "BUY",
+              "SELL",
+              "DIVIDEND",
+              "DEPOSIT",
+              "WITHDRAWAL",
+              "FEE",
+              "TAX"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "quantity",
+          "transactionDate",
+          "transactionType"
+        ],
+        "type": "object"
+      },
+      "TransactionListInquiryInput": {
+        "properties": {
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "page": {
+            "format": "int32",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TransactionListInquiryOutput": {
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "averagePrice": {
+            "type": "number"
+          },
+          "country": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "instrumentName": {
+            "type": "string"
+          },
+          "portfolioName": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "transactionDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "BUY",
+              "SELL",
+              "DIVIDEND",
+              "DEPOSIT",
+              "WITHDRAWAL",
+              "FEE",
+              "TAX"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UnpricedInstrument": {
+        "properties": {
+          "instrumentId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UnreadCountOutput": {
+        "properties": {
+          "unread": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "UserMeResponse": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "investorProfileCompleted": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "onboardedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "portfolioCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "profilePicture": {
+            "type": "string"
+          },
+          "provider": {
+            "enum": [
+              "GOOGLE",
+              "DEV"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ValuationIssue": {
+        "properties": {
+          "instrumentId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "ticker": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "portket@example.com",
+      "name": "Portket Team"
+    },
+    "description": "Portket 포트폴리오 리밸런싱 서비스 API",
+    "title": "Portket API",
+    "version": "1.0"
+  },
+  "openapi": "3.0.1",
+  "paths": {
+    "/api/auth/google": {
+      "get": {
+        "description": "프론트엔드에서 구글 OAuth2 로그인을 시작하기 위한 정보를 제공합니다",
+        "operationId": "getGoogleLoginInfo",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoogleLoginInfo"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "구글 로그인 정보 조회",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "description": "리프레시 토큰을 사용하여 새로운 액세스 토큰을 발급받습니다",
+        "operationId": "refreshToken",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenRefreshResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "토큰 갱신",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "description": "쿠키에서 토큰을 삭제하여 로그아웃 처리합니다",
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "로그아웃",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/balances": {
+      "get": {
+        "operationId": "list_8",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "input",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/BalanceListInquiryInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseBalanceListInquiryOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "balance-controller"
+        ]
+      },
+      "post": {
+        "operationId": "createBalance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BalanceSaveInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "balance-controller"
+        ]
+      }
+    },
+    "/api/financial-goals": {
+      "get": {
+        "operationId": "list_7",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FinancialGoalOutput"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "financial-goal-controller"
+        ]
+      },
+      "post": {
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinancialGoalInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialGoalOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "financial-goal-controller"
+        ]
+      }
+    },
+    "/api/financial-goals/{id}": {
+      "delete": {
+        "operationId": "delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "financial-goal-controller"
+        ]
+      },
+      "get": {
+        "operationId": "get_7",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialGoalOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "financial-goal-controller"
+        ]
+      },
+      "put": {
+        "operationId": "update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinancialGoalInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialGoalOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "financial-goal-controller"
+        ]
+      }
+    },
+    "/api/goal": {
+      "get": {
+        "operationId": "get_6",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "goal-controller"
+        ]
+      },
+      "post": {
+        "operationId": "upsert_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoalInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "goal-controller"
+        ]
+      }
+    },
+    "/api/goal/recommendation": {
+      "get": {
+        "description": "riskScore(1~5)를 주면 해당 성향으로, 생략하면 저장된 성향 진단 결과로 추천한다.",
+        "operationId": "recommendation",
+        "parameters": [
+          {
+            "description": "성향 척도 1~5. 생략 시 저장된 진단 결과 사용",
+            "example": 3,
+            "in": "query",
+            "name": "riskScore",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalRecommendationOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "추천 자산 배분 조회",
+        "tags": [
+          "goal-controller"
+        ]
+      }
+    },
+    "/api/goals/current/allocation": {
+      "get": {
+        "operationId": "analyze",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalRebalancingOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "goal-allocation-controller"
+        ]
+      }
+    },
+    "/api/goals/current/allocation/alerts": {
+      "post": {
+        "operationId": "alert",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalRebalancingOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "goal-allocation-controller"
+        ]
+      }
+    },
+    "/api/holdings/allocation": {
+      "get": {
+        "operationId": "allocation",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "axis",
+            "required": false,
+            "schema": {
+              "default": "ASSET_CLASS",
+              "enum": [
+                "ASSET_CLASS",
+                "SECTOR",
+                "REGION"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoldingAllocationOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "holding-controller"
+        ]
+      }
+    },
+    "/api/holdings/{name}": {
+      "get": {
+        "operationId": "list_6",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseHoldingListInqOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "holding-controller"
+        ]
+      }
+    },
+    "/api/instruments": {
+      "get": {
+        "operationId": "list_5",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "req",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/InstrumentListInqInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponseInstrumentListInqOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "instrument-controller"
+        ]
+      }
+    },
+    "/api/instruments/search/{name}": {
+      "get": {
+        "operationId": "search",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseInstrumentOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "instrument-controller"
+        ]
+      }
+    },
+    "/api/instruments/{ticker}": {
+      "get": {
+        "operationId": "get_5",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstrumentOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "instrument-controller"
+        ]
+      }
+    },
+    "/api/instruments/{ticker}/classification": {
+      "put": {
+        "operationId": "updateClassification",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstrumentClassificationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstrumentOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "instrument-controller"
+        ]
+      }
+    },
+    "/api/instruments/{ticker}/my-detail": {
+      "get": {
+        "operationId": "myDetail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstrumentDetailOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "instrument-controller"
+        ]
+      }
+    },
+    "/api/instruments/{ticker}/price-history": {
+      "get": {
+        "operationId": "priceHistory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceHistoryOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "instrument-controller"
+        ]
+      }
+    },
+    "/api/investor-profile": {
+      "get": {
+        "operationId": "getCurrent",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseInvestorProfileOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "investor-profile-controller"
+        ]
+      },
+      "post": {
+        "operationId": "submit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RiskAssessmentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseInvestorProfileOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "investor-profile-controller"
+        ]
+      }
+    },
+    "/api/investor-profile/questions": {
+      "get": {
+        "operationId": "getQuestions",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseRiskQuestionSetOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "investor-profile-controller"
+        ]
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "operationId": "list_4",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "unreadOnly",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationOutput"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "notification-controller"
+        ]
+      }
+    },
+    "/api/notifications/unread-count": {
+      "get": {
+        "operationId": "unreadCount",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnreadCountOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "notification-controller"
+        ]
+      }
+    },
+    "/api/notifications/{id}/read": {
+      "put": {
+        "operationId": "markRead",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "notification-controller"
+        ]
+      }
+    },
+    "/api/portfolio-summary": {
+      "get": {
+        "operationId": "summary",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioSummaryOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-summary-controller"
+        ]
+      }
+    },
+    "/api/portfolio-summary/nav-series": {
+      "get": {
+        "operationId": "navSeries",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "benchmark",
+            "required": false,
+            "schema": {
+              "default": "KOSPI",
+              "enum": [
+                "KOSPI",
+                "SP500",
+                "NONE"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "interval",
+            "required": false,
+            "schema": {
+              "default": "DAILY",
+              "enum": [
+                "DAILY",
+                "WEEKLY",
+                "MONTHLY"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "portfolioName",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "default": "ONE_Y",
+              "enum": [
+                "THREE_M",
+                "SIX_M",
+                "ONE_Y",
+                "TWO_Y",
+                "ALL"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/NavSeriesOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-summary-controller"
+        ]
+      }
+    },
+    "/api/portfolios": {
+      "get": {
+        "operationId": "list_2",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponsePortfolioOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      },
+      "post": {
+        "operationId": "createPortfolio",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      },
+      "put": {
+        "operationId": "updateWeight",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      }
+    },
+    "/api/portfolios/by-id/{id}": {
+      "get": {
+        "operationId": "getById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponsePortfolioOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      },
+      "put": {
+        "operationId": "updateById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      }
+    },
+    "/api/portfolios/by-id/{portfolioId}/rebalance-policy": {
+      "get": {
+        "operationId": "get_4",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "portfolioId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebalancePolicyOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "rebalance-policy-controller"
+        ]
+      },
+      "put": {
+        "operationId": "upsert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "portfolioId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebalancePolicyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebalancePolicyOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "rebalance-policy-controller"
+        ]
+      }
+    },
+    "/api/portfolios/{name}": {
+      "delete": {
+        "operationId": "deletePortfolio",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      },
+      "get": {
+        "operationId": "get_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponsePortfolioOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      }
+    },
+    "/api/portfolios/{name}/members": {
+      "get": {
+        "operationId": "getMembers",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponsePortfolioMemberOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      }
+    },
+    "/api/portfolios/{name}/meta": {
+      "patch": {
+        "operationId": "updateMeta_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioMetaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "portfolio-controller"
+        ]
+      }
+    },
+    "/api/portfolios/{portfolioId}/rebalance-proposals": {
+      "get": {
+        "operationId": "list_3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "portfolioId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RebalanceProposalOutput"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "rebalance-proposal-controller"
+        ]
+      },
+      "post": {
+        "operationId": "create",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "portfolioId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebalanceProposalOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "rebalance-proposal-controller"
+        ]
+      }
+    },
+    "/api/prices/backfill": {
+      "post": {
+        "description": "미국(NASDAQ/NYSE/AMEX) 종목의 과거 1년 일별 종가를 결측 날짜에 한해 멱등 적재합니다. 기본 동작(fullScan=true)은 전 US 종목을 1회 완전 대사해 산재 결측까지 자동으로 채웁니다. 저커버리지 우선 배치 재개형은 fullScan=false 로 옵트인하며 이때 max 로 배치 상한을 둡니다. 이미 실행 중이면 409.",
+        "operationId": "backfill",
+        "parameters": [
+          {
+            "description": "기본 true — 전 US 종목 완전 대사(산재 결측까지, max 무시). false 면 커버리지 낮은 순 상위 max 건만 처리하는 배치 재개형",
+            "in": "query",
+            "name": "fullScan",
+            "required": false,
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "fullScan=false 일 때 한 번에 처리할 배치 상한",
+            "in": "query",
+            "name": "max",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceBackfillResult"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "미국 과거 종가 백필",
+        "tags": [
+          "가격 정보"
+        ]
+      }
+    },
+    "/api/prices/backfill/instruments": {
+      "post": {
+        "description": "지정한 instrument id 목록의 과거 1년 일별 종가를 백필합니다. 비-US 종목은 백필하지 않고 coverage 에 비-US 사유로 제외 기록됩니다. 이미 실행 중이면 409.",
+        "operationId": "backfillInstruments",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "백필할 Instrument ID 목록",
+                "items": {
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceBackfillResult"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "지정 종목 과거 종가 백필",
+        "tags": [
+          "가격 정보"
+        ]
+      }
+    },
+    "/api/prices/batch": {
+      "post": {
+        "description": "여러 심볼의 현재 가격을 한번에 조회합니다.",
+        "operationId": "getPrices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "조회할 심볼 목록",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceBatchOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "여러 심볼 가격 일괄 조회",
+        "tags": [
+          "가격 정보"
+        ]
+      }
+    },
+    "/api/prices/status": {
+      "get": {
+        "description": "실제 저장된 종가의 최근 날짜를 반환합니다. 전체 시세 피드의 정상 여부를 뜻하지 않습니다.",
+        "operationId": "getStatus",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceStatusOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "저장된 종가 기준일 확인",
+        "tags": [
+          "가격 정보"
+        ]
+      }
+    },
+    "/api/prices/update": {
+      "post": {
+        "description": "지정된 투자상품들의 가격을 업데이트합니다.",
+        "operationId": "updatePrices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "업데이트할 Instrument ID 목록",
+                "items": {
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceUpdateResult"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "특정 Instrument들 가격 업데이트",
+        "tags": [
+          "가격 정보"
+        ]
+      }
+    },
+    "/api/prices/update/all": {
+      "post": {
+        "description": "등록된 모든 투자상품의 가격을 업데이트합니다.",
+        "operationId": "updateAllPrices",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceUpdateResult"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "모든 Instrument 가격 업데이트",
+        "tags": [
+          "가격 정보"
+        ]
+      }
+    },
+    "/api/prices/{symbol}": {
+      "get": {
+        "description": "지정된 심볼의 현재 가격을 조회합니다.",
+        "operationId": "getPrice",
+        "parameters": [
+          {
+            "description": "조회할 심볼 (예: AAPL, UPBIT:KRW-BTC)",
+            "example": "AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "단일 심볼 가격 조회",
+        "tags": [
+          "가격 정보"
+        ]
+      }
+    },
+    "/api/public/quotes": {
+      "get": {
+        "description": "설정에 등록된 지수·환율의 현재가와 전일 대비 변동률. 인증이 필요 없다.",
+        "operationId": "quotes",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicQuoteListOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "랜딩 시세 띠 조회",
+        "tags": [
+          "공개 조회"
+        ]
+      }
+    },
+    "/api/rebalance-proposals/{id}": {
+      "get": {
+        "operationId": "get_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebalanceProposalOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "rebalance-proposal-controller"
+        ]
+      }
+    },
+    "/api/reports": {
+      "get": {
+        "operationId": "list_1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "reportType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseReportOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "report-controller"
+        ]
+      },
+      "post": {
+        "operationId": "createReport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "report-controller"
+        ]
+      }
+    },
+    "/api/reports/generate": {
+      "post": {
+        "operationId": "generateReport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateReportInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseReportOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "report-controller"
+        ]
+      }
+    },
+    "/api/reports/portfolio/{portfolioName}": {
+      "get": {
+        "operationId": "listByPortfolio",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "portfolioName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseReportOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "report-controller"
+        ]
+      }
+    },
+    "/api/reports/{id}": {
+      "delete": {
+        "operationId": "deleteReport",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "report-controller"
+        ]
+      },
+      "get": {
+        "operationId": "get_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataResponseReportOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "report-controller"
+        ]
+      }
+    },
+    "/api/tags": {
+      "delete": {
+        "operationId": "deleteTagAll",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "tag-controller"
+        ]
+      },
+      "get": {
+        "operationId": "list",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseTagOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "tag-controller"
+        ]
+      },
+      "post": {
+        "operationId": "createTag",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "tag-controller"
+        ]
+      }
+    },
+    "/api/tags/{name}": {
+      "get": {
+        "operationId": "get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseInstrumentOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "tag-controller"
+        ]
+      }
+    },
+    "/api/tags/{name}/meta": {
+      "patch": {
+        "operationId": "updateMeta",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagMetaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "tag-controller"
+        ]
+      }
+    },
+    "/api/tags/{ticker}/from/{name}": {
+      "delete": {
+        "operationId": "deleteTag",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "tag-controller"
+        ]
+      },
+      "post": {
+        "operationId": "addTag",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "tag-controller"
+        ]
+      }
+    },
+    "/api/transactions": {
+      "get": {
+        "operationId": "listTransactions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "input",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TransactionListInquiryInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponseTransactionListInquiryOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "transaction-controller"
+        ]
+      },
+      "post": {
+        "operationId": "createTransaction",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransactionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "transaction-controller"
+        ]
+      }
+    },
+    "/api/transactions/recent": {
+      "get": {
+        "operationId": "recentTransactions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 5,
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResponseTransactionListInquiryOutput"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "transaction-controller"
+        ]
+      }
+    },
+    "/api/transactions/{id}": {
+      "delete": {
+        "operationId": "deleteTransaction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "transaction-controller"
+        ]
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "operationId": "user",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserMeResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "user-controller"
+        ]
+      }
+    },
+    "/api/users/me/onboarding/complete": {
+      "put": {
+        "operationId": "completeOnboarding",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingCompleteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "user-controller"
+        ]
+      }
+    },
+    "/error": {
+      "delete": {
+        "operationId": "handleError_5",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "custom-error-controller"
+        ]
+      },
+      "get": {
+        "operationId": "handleError",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "custom-error-controller"
+        ]
+      },
+      "head": {
+        "operationId": "handleError_1",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "custom-error-controller"
+        ]
+      },
+      "options": {
+        "operationId": "handleError_6",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "custom-error-controller"
+        ]
+      },
+      "patch": {
+        "operationId": "handleError_4",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "custom-error-controller"
+        ]
+      },
+      "post": {
+        "operationId": "handleError_2",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "custom-error-controller"
+        ]
+      },
+      "put": {
+        "operationId": "handleError_3",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "custom-error-controller"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "인증 관련 API",
+      "name": "Auth"
+    },
+    {
+      "description": "실시간 가격 정보 조회 및 관리",
+      "name": "가격 정보"
+    },
+    {
+      "description": "로그인 없이 접근 가능한 읽기 전용 API",
+      "name": "공개 조회"
+    }
+  ]
+}

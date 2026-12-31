@@ -1,0 +1,38 @@
+server:
+  shutdown: graceful
+  port: ${PORT:8080}
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+jwt:
+  secret: ${JWT_SECRET}
+app:
+  cookie:
+    secure: true
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS}
+  frontend:
+    url: ${APP_FRONTEND_URL}
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+price:
+  scheduler:
+    enabled: false
